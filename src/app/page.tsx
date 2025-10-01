@@ -1,103 +1,81 @@
+"use client";
 import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+export default function FitLife() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main className="bg-gradient-to-b from-green-50 to-white text-gray-900">
+      {/* Navbar */}
+      <header className="bg-white shadow-md sticky top-0 z-50">
+        <nav className="container mx-auto flex justify-between items-center p-5">
+          <h1 className="text-2xl font-extrabold text-green-600 italic">💪 FitLife</h1>
+          <ul className="flex gap-8 text-lg italic">
+            <li><Link href="#home" className="hover:text-green-500">Home</Link></li>
+            <li><Link href="#about" className="hover:text-green-500">About</Link></li>
+            <li><Link href="#gallery" className="hover:text-green-500">Gallery</Link></li>
+            <li><Link href="#contact" className="hover:text-green-500">Contact</Link></li>
+          </ul>
+        </nav>
+      </header>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {/* Hero Section (Banner) */}
+      <section id="home" className="relative h-[75vh] flex items-center justify-center text-center text-white">
+        <Image src="/fitness banner.jpg" alt="Fitness Banner" layout="fill" objectFit="cover" className="z-[-1] brightness-75" />
+        <div className="bg-black/40 p-10 rounded-2xl max-w-3xl">
+          <h2 className="text-5xl md:text-6xl font-extrabold italic mb-6">Train Hard, Stay Fit</h2>
+          <p className="text-xl italic">Your journey to a healthier lifestyle starts here.</p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="container mx-auto py-20 text-center">
+        <h2 className="text-4xl font-bold italic text-green-600 mb-8">About Us</h2>
+        <p className="text-lg italic text-gray-700 max-w-3xl mx-auto">
+          FitLife is more than a gym – it’s a community dedicated to fitness and well-being.  
+          From personal training to nutrition guidance, we provide everything you need to stay strong, healthy, and motivated.  
+        </p>
+      </section>
+
+      {/* Gallery Section (3 Pictures) */}
+      <section id="gallery" className="container mx-auto py-20">
+        <h2 className="text-4xl font-bold italic text-green-600 text-center mb-12">Our Gallery</h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          <div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition p-4 text-center">
+            <Image src="/f1.jpg" alt="Workout 1" width={400} height={400} className="rounded-lg mx-auto" />
+            <h3 className="mt-4 text-xl font-semibold italic">Strength Training</h3>
+          </div>
+          <div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition p-4 text-center">
+            <Image src="/f2.jpg" alt="Workout 2" width={400} height={400} className="rounded-lg mx-auto" />
+            <h3 className="mt-4 text-xl font-semibold italic">Cardio Sessions</h3>
+          </div>
+          <div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition p-4 text-center">
+            <Image src="/f3.jpg" alt="Workout 3" width={400} height={400} className="rounded-lg mx-auto" />
+            <h3 className="mt-4 text-xl font-semibold italic">Yoga & Flexibility</h3>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="container mx-auto py-20 text-center">
+        <h2 className="text-4xl font-bold italic text-green-600 mb-8">Contact Us</h2>
+        <p className="text-lg italic text-gray-700 max-w-2xl mx-auto mb-12">
+          Want to join FitLife or need more details about our programs?  
+          Fill out the form below and we’ll get in touch with you.
+        </p>
+        <div className="max-w-lg mx-auto bg-white p-8 rounded-2xl shadow-lg space-y-4">
+          <input type="text" placeholder="Your Name" className="w-full border p-3 rounded-md" />
+          <input type="email" placeholder="Your Email" className="w-full border p-3 rounded-md" />
+          <textarea placeholder="Your Message" className="w-full border p-3 rounded-md"></textarea>
+          <button className="bg-green-600 text-white w-full py-3 rounded-full hover:bg-green-700 transition">
+            Send Message
+          </button>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-green-600 py-6 text-center text-white">
+        <p className="italic">© 2025 FitLife. Strong Body, Strong Mind 💪</p>
       </footer>
-    </div>
+    </main>
   );
 }
